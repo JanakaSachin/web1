@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog Home</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Blog Home</h1>
+    <a href="editor.html" class="btn">+ New Blog</a>
+    <div id="blogList"></div>
+  </div>
+  <script src="data.js"></script>
+  <script>
+    const blogList = document.getElementById("blogList");
+    const blogs = getBlogs();
+    blogs.forEach((blog, index) => {
+      const div = document.createElement("div");
+      div.className = "blog-post";
+      div.innerHTML = `
+        <h2><a href="view.html?id=${index}">${blog.title}</a></h2>
+        <p><strong>By:</strong> ${blog.author} | <em>${blog.date}</em></p>
+      `;
+      blogList.appendChild(div);
+    });
+  </script>
+</body>
+</html>

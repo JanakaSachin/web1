@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog Editor</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.css">
+</head>
+<body>
+  <div class="container">
+    <a href="index.html" class="btn">← Back to Home</a>
+    <h1>✍️ Blog Editor</h1>
+    <form id="blogForm">
+      <input type="text" id="title" placeholder="Blog Title" required />
+      <input type="text" id="author" placeholder="Author Name" required />
+      <textarea id="content" placeholder="Write your blog here..." required></textarea>
+      <button type="submit">Save Blog</button>
+    </form>
+  </div>
+  <script src="https://cdn.jsdelivr.net/simplemde/latest/simplemde.min.js"></script>
+  <script src="data.js"></script>
+  <script>
+    const simplemde = new SimpleMDE({ element: document.getElementById("content") });
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get("id");
+    const blogs = getBlogs();
+    const form = document.getElementById("blogForm");
+
+    if (id !== null && blogs[id]) {
+      document.getElementById("title").value = blogs[id].title;
+      document.getElementById("author").value = blogs[id].author;
+      simplemde.value(blogs[id].content);
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      const title = document.getElementById("title").value.trim();
+      const author = document.getElementById("author").value.trim();
+      const content = simplemde.value().trim();
+      const date = new Date().toLocaleString();
+
+      const blogData = { title, author, content, date };
+
+      if (id !== null && blogs[id]) {
+        blogs[id] = blogData;
+      } else {
+        blogs.unshift(blogData);
+      }
+
+      saveBlogs(blogs);
+      window.location.href = "index.html";
+    });
+  </script>
+</body>
+</html>
